@@ -5,6 +5,12 @@ All notable changes to robots-nv are recorded here. The format is
 package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 with the pre-1.0 rule that a breaking change bumps the MINOR number.
 
+## 0.1.2 — 2026-12-02
+
+### Changed
+
+The percent-decoding of `robotsmatch` reads its two digits with `ascii.is_hex_digit` and `ascii.hex_value`; the private `is_hex` and `hex_value` are gone. The digits accepted and their values are the same. No signature changed. This release requires novo 0.26.10 or later.
+
 ## 0.1.1 — 2026-11-03
 
 This release requires novo 0.23.0 or later.

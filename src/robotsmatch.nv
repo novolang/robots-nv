@@ -302,18 +302,6 @@ fn names(g: robotsparse.RobotsGroup, token: Str) -> Bool
             return true
     false
 
-// Whether `b` is an ASCII hex digit.
-fn is_hex(b: Int) -> Bool
-    b >= '0' and b <= '9' or b >= 'a' and b <= 'f' or b >= 'A' and b <= 'F'
-
-// The value of the hex digit `b`.
-fn hex_value(b: Int) -> Int
-    if b >= '0' and b <= '9'
-        return b - '0'
-    if b >= 'a' and b <= 'f'
-        return b - 'a' + 10
-    b - 'A' + 10
-
 // `b` as `%` and two upper-case hex digits.
 fn escaped(b: Int) -> Str
     let digits = "0123456789ABCDEF"
@@ -339,8 +327,8 @@ fn canonical(text: Str, decode: Bool) -> Str
         let b = str.byte_at_or(text, i, 0)
         let hi = str.byte_at_or(text, i + 1, 0)
         let lo = str.byte_at_or(text, i + 2, 0)
-        if b == '%' and i + 2 < n and is_hex(hi) and is_hex(lo)
-            let v = hex_value(hi) * 16 + hex_value(lo)
+        if b == '%' and i + 2 < n and ascii.is_hex_digit(hi) and ascii.is_hex_digit(lo)
+            let v = ascii.hex_value(hi) * 16 + ascii.hex_value(lo)
             if decode and is_unreserved(v)
                 out = out + str.from_byte(v)
             else
